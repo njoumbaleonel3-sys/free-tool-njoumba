@@ -2,123 +2,184 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Free Tool Njoumba - Outils Gratuits</title>
-<!-- GOOGLE ANALYTICS : colle ton code ici après analytics.google.com -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Njoumba Free Tool - Tous les Outils Gratuits</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f6f7fb;color:#111}header{background:#fff;padding:14px;text-align:center}header img{width:230px;max-width:90%;border-radius:16px}header p{margin:6px 0 0;color:#333}nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;position:sticky;top:0}nav button{border:1px solid #ddd;background:#fff;padding:8px 12px;border-radius:20px;cursor:pointer}nav button.active{background:#111827;color:#fff}.wrap{max-width:900px;margin:auto;padding:16px}.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.06)}input,select,textarea{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:10px}button.btn{background:#2563eb;color:#fff;border:0;padding:11px 16px;border-radius:10px;cursor:pointer;width:100%;font-weight:700}button.btn2{background:#16a34a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tool-btn{background:#eef2ff;border:0;padding:14px;border-radius:12px;cursor:pointer;text-align:left}img,video,canvas{max-width:100%;border-radius:10px}footer{background:#111827;color:#fff;text-align:center;padding:20px;margin-top:20px}footer a{color:#93c5fd;margin:0 8px;text-decoration:none}.hidden{display:none}.badge{background:#dcfce7;padding:4px 8px;border-radius:20px;font-size:12px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f0f2f5;color:#222;padding-bottom:50px}
+header{background:#1a73e8;color:#fff;text-align:center;padding:25px 15px}
+header img{width:90px;height:90px;border-radius:50%;background:#fff;object-fit:cover}
+header h1{font-size:26px;margin:10px 0 5px}
+header p{font-size:14px;opacity:.9}
+.container{max-width:800px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.card h3{margin-bottom:12px;color:#1a73e8}
+input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+.btn{background:#1a73e8;color:#fff;border:none;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer;width:100%;margin:5px 0}
+.btn2{background:#0f9d58}
+.btn3{background:#ff6d00}
+img.preview{width:100%;border-radius:8px;margin-top:10px;display:none}
+.footer{text-align:center;padding:20px;font-size:13px;color:#666}
+a{color:#1a73e8;text-decoration:none}
 </style>
 </head>
 <body>
+
 <header>
-<img src="logo.png" alt="Free Tool Njoumba - Logo robot vert">
-<p>Tous les outils gratuits, sans inscription, sans crédits</p>
+<img src="logo.png" onerror="this.src='https://via.placeholder.com/90?text=N'">
+<h1>NJOUMBA FREE TOOL</h1>
+<p>Le meilleur outil gratuit pour Photos, PDF et IA - Par Leonel L'Empereur</p>
 </header>
-<nav>
-<button onclick="show('home')" class="active">🏠 Accueil</button>
-<button onclick="show('videos')">🎬 Vidéos</button>
-<button onclick="show('photos')">🖼️ Photos</button>
-<button onclick="show('ecole')">🎓 École</button>
-<button onclick="show('trad')">🌍 Traduction</button>
-<button onclick="show('saisie')">⌨️ Saisie</button>
-</nav>
-<div class="wrap">
-<div id="home" class="card">
-<h2>Choisis un outil 👇</h2>
-<p><span class="badge">100% Gratuit</span> <span class="badge">Sans crédits</span> <span class="badge">Sur téléphone</span></p>
-<div class="grid">
-<button class="tool-btn" onclick="show('videos')">🎬 Vidéos<br><small>Compresser, MP4 en MP3, Couper</small></button>
-<button class="tool-btn" onclick="show('photos')">🖼️ Photos<br><small>Générer, Modifier, Redimensionner, JPG-PNG, Compresser</small></button>
-<button class="tool-btn" onclick="show('ecole')">🎓 École<br><small>Calculatrice, Compteur mots, Citations</small></button>
-<button class="tool-btn" onclick="show('trad')">🌍 Traduction<br><small>Toutes les langues</small></button>
-<button class="tool-btn" onclick="show('saisie')">⌨️ Saisie<br><small>Vitesse frappe, Compteur caractères</small></button>
-<button class="tool-btn" onclick="show('privacy')">📄 Pages Pubs<br><small>Privacy, About, Contact</small></button>
-</div>
-</div>
-<div id="videos" class="card hidden">
-<h2>🎬 Outils Vidéos</h2>
-<h3>1. Compresser Vidéo</h3>
-<input type="file" id="vIn" accept="video/*"><video id="vPrev" controls></video><br><br>
-<label>Qualité</label><select id="vQ"><option value="0.5">Moyenne - plus petit</option><option value="0.8">Haute</option><option value="0.3">Très petite</option></select>
-<button class="btn" onclick="compressVideo()">Compresser Vidéo</button><p id="vOut"></p><a id="vLink" download="video-compressee.webm"></a>
-<hr>
-<h3>2. Convertir MP4 en MP3</h3>
-<button class="btn btn2" onclick="mp4ToMp3()">Convertir en MP3</button><p id="mp3Out"></p><a id="mp3Link" download="audio.mp3"></a>
-<hr>
-<h3>3. Couper Vidéo</h3>
-<label>Début (secondes)</label><input type="number" id="cutStart" value="0"><label>Fin (secondes)</label><input type="number" id="cutEnd" value="5">
-<button class="btn" onclick="cutVideo()">Couper Vidéo</button><p id="cutOut"></p>
-</div>
-<div id="photos" class="card hidden">
-<h2>🖼️ Outils Photos</h2>
-<h3>1. Générer des VRAIES Photos</h3>
-<input id="genText" placeholder="Ex: Lion, Coucher de soleil, Ville">
-<button class="btn" onclick="genPhoto()">Générer VRAIE Photo</button>
+
+<div class="container">
+
+<!-- 1. GENERER VRAIES PHOTOS -->
+<div class="card">
+<h3>1. 🎨 Générer des VRAIES Photos avec IA</h3>
+<p>Écris ce que tu veux voir, l'IA crée la vraie photo !</p>
+<input id="genText" placeholder="Ex: Lion, Coucher de soleil à Yaoundé, Voiture de luxe...">
+<button class="btn" onclick="genPhoto()">✨ Générer VRAIE Photo</button>
 <p id="genStatus"></p>
-<img id="genImg" style="width:100%;margin-top:10px">
-<br><br>
-<a id="genLink" download="photo-generee.jpg"><button class="btn btn2">⬇ Télécharger la Photo</button></a>
-<input id="genText" placeholder="Ex: Coucher de soleil, Lion, Ville"><select id="genColor"><option value="#f59e0b">Orange</option><option value="#2563eb">Bleu</option><option value="#16a34a">Vert</option><option value="#ec4899">Rose</option></select>
-<button class="btn" onclick="genPhoto()">Générer Photo</button><canvas id="genCanvas" width="600" height="350"></canvas><br><button class="btn btn2" onclick="dlCanvas('genCanvas','photo-generee.png')">Télécharger</button>
-<hr>
-<h3>2. Modifier / 3. Redimensionner / 4. JPG en PNG / 5. Compresser Image</h3>
-<input type="file" id="imgIn" accept="image/*"><img id="imgPrev">
-<label>Filtre</label><select id="imgFilter" onchange="applyFilter()"><option value="none">Normal</option><option value="grayscale(1)">Noir & Blanc</option><option value="sepia(1)">Sepia</option><option value="contrast(1.5)">Contraste</option><option value="blur(2px)">Flou</option></select>
-<label>Largeur (px)</label><input type="number" id="imgW" value="800"><label>Qualité (0.1 à 1)</label><input type="number" id="imgQ" value="0.7" step="0.1">
-<button class="btn" onclick="processImg('png')">Convertir JPG en PNG</button><br><br>
-<button class="btn btn2" onclick="processImg('jpeg')">Compresser / Redimensionner Image</button>
-<p id="imgOut"></p><a id="imgLink" download="image.png"></a>
+<img id="genImg" class="preview" style="display:block;min-height:100px">
+<br>
+<a id="genLink" href="#" target="_blank"><button class="btn btn2">⬇ Télécharger la Photo</button></a>
 </div>
-<div id="ecole" class="card hidden">
-<h2>🎓 Outils École</h2>
-<h3>1. Calculatrice</h3><input id="calc" placeholder="Ex: 12*8+5"><button class="btn" onclick="calcDo()">Calculer</button><p id="calcOut"></p><hr>
-<h3>2. Compteur de mots</h3><textarea id="words" rows="4" placeholder="Écris ton texte ici..."></textarea><button class="btn" onclick="countWords()">Compter</button><p id="wordsOut"></p><hr>
-<h3>3. Générateur de citation</h3><button class="btn btn2" onclick="newQuote()">Nouvelle Citation</button><p id="quoteOut" style="font-size:18px;font-weight:700"></p>
+
+<!-- 2. PHOTO -> PDF -->
+<div class="card">
+<h3>2. 🖼️ Photo en PDF</h3>
+<input type="file" id="imgToPdf" accept="image/*">
+<button class="btn" onclick="photoToPdf()">Convertir en PDF</button>
+<p id="pdfStatus"></p>
 </div>
-<div id="trad" class="card hidden">
-<h2>🌍 Traduction - Toutes les langues</h2>
-<textarea id="trIn" rows="3" placeholder="Écris à traduire..."></textarea>
-<div class="grid"><div><label>De :</label><select id="trFrom"><option value="fr">Français</option><option value="en">Anglais</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="zh-CN">Chinois</option><option value="ar">Arabe</option><option value="pt">Portugais</option><option value="it">Italien</option><option value="ru">Russe</option><option value="sw">Swahili</option></select></div><div><label>Vers :</label><select id="trTo"><option value="en">Anglais</option><option value="fr">Français</option><option value="es">Espagnol</option><option value="de">Allemand</option><option value="zh-CN">Chinois</option><option value="ar">Arabe</option><option value="pt">Portugais</option><option value="it">Italien</option><option value="ru">Russe</option><option value="sw">Swahili</option></select></div></div>
-<button class="btn" onclick="doTranslate()">Traduire</button><p id="trOut" style="background:#f0f9ff;padding:12px;border-radius:10px"></p>
+
+<!-- 3. COMPRESSER PHOTO -->
+<div class="card">
+<h3>3. 📉 Compresser une Photo</h3>
+<input type="file" id="compressInput" accept="image/*">
+<label>Qualité :</label>
+<select id="quality"><option value="0.9">Haute</option><option value="0.6" selected>Moyenne</option><option value="0.3">Petite taille</option></select>
+<button class="btn btn3" onclick="compressImg()">Compresser</button>
+<img id="compressPreview" class="preview">
+<a id="compressLink" download="photo-compressee.jpg"><button class="btn btn2" style="display:none" id="compressBtn">⬇ Télécharger Compressée</button></a>
 </div>
-<div id="saisie" class="card hidden">
-<h2>⌨️ Outils Saisie</h2>
-<h3>1. Test de vitesse de frappe</h3><p id="typeText">Le soleil brille sur Yaoundé aujourd'hui et tout le monde est heureux.</p><textarea id="typeIn" rows="3" placeholder="Recopie le texte ici..."></textarea><button class="btn" onclick="typeTest()">Vérifier ma vitesse</button><p id="typeOut"></p><hr>
-<h3>2. Compteur de caractères</h3><textarea id="charIn" rows="3" placeholder="Écris ici..."></textarea><button class="btn btn2" onclick="countChar()">Compter caractères</button><p id="charOut"></p>
+
+<!-- 4. REDIMENSIONNER -->
+<div class="card">
+<h3>4. 📐 Redimensionner Photo</h3>
+<input type="file" id="resizeInput" accept="image/*">
+<select id="resizeSize"><option value="500">500px - WhatsApp</option><option value="800" selected>800px - Normal</option><option value="1080">1080px - Instagram</option></select>
+<button class="btn" onclick="resizeImg()">Redimensionner</button>
+<img id="resizePreview" class="preview">
+<a id="resizeLink" download="photo-redim.jpg"><button class="btn btn2" style="display:none" id="resizeBtn">⬇ Télécharger</button></a>
 </div>
-<div id="privacy" class="card hidden">
-<h2>📄 Privacy - Politique de Confidentialité</h2>
-<p>Free Tool Njoumba respecte ta vie privée. Nous ne collectons pas tes fichiers. Toutes les conversions se font dans ton navigateur. Nous utilisons Google Analytics pour comprendre quelles pages sont visitées, sans identifier les utilisateurs. Pour les publicités, Google AdSense peut utiliser des cookies.</p>
-<h2>ℹ️ About - À propos</h2>
-<p>Free Tool Njoumba est un site créé par Njoumba à Yaoundé, Cameroun. Objectif : donner des outils gratuits et simples pour vidéos, photos, école, traduction et saisie, sans inscription et sans crédits.</p>
-<h2>📩 Contact</h2>
-<p>Email : contact@freetoolnjoumba.com<br>WhatsApp : Yaoundé, Cameroun<br>GitHub : github.com/njoumbaleonel3-sys</p>
+
+<!-- 5. FILTRES -->
+<div class="card">
+<h3>5. ✨ Filtres Photo</h3>
+<input type="file" id="filterInput" accept="image/*">
+<select id="filterType"><option value="grayscale(1)">Noir & Blanc</option><option value="sepia(1)">Sépia / Ancien</option><option value="contrast(1.5)">Contraste Fort</option><option value="saturate(2)">Couleurs Vives</option></select>
+<button class="btn btn3" onclick="applyFilter()">Appliquer Filtre</button>
+<img id="filterPreview" class="preview">
+<a id="filterLink" download="photo-filtre.jpg"><button class="btn btn2" style="display:none" id="filterBtn">⬇ Télécharger</button></a>
 </div>
+
 </div>
-<footer>
-<a href="#" onclick="show('privacy');return false">Privacy Policy</a> |
-<a href="#" onclick="show('privacy');return false">About</a> |
-<a href="#" onclick="show('privacy');return false">Contact</a>
-<p>© 2026 Free Tool Njoumba - Fait à Yaoundé ❤️</p>
-</footer>
+
+<div class="footer">
+<b>Njoumba Free Tool</b> - 100% Gratuit - Fait avec ❤️ au Cameroun<br>
+Contact WhatsApp : <a href="https://wa.me/237691000000">Nous contacter</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-function show(id){document.querySelectorAll('.wrap > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));window.scrollTo(0,0)}
-let vFile=null;document.getElementById('vIn').addEventListener('change',e=>{vFile=e.target.files[0];document.getElementById('vPrev').src=URL.createObjectURL(vFile)});
-async function compressVideo(){if(!vFile) return alert('Choisis une vidéo');document.getElementById('vOut').innerText='Compression en cours... patiente';let v=document.getElementById('vPrev');let c=document.createElement('canvas');c.width=v.videoWidth||640;c.height=v.videoHeight||360;let stream=c.captureStream();let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let chunks=[];rec.ondataavailable=e=>chunks.push(e.data);rec.onstop=()=>{let b=new Blob(chunks,{type:'video/webm'});let u=URL.createObjectURL(b);let a=document.getElementById('vLink');a.href=u;a.innerText='⬇ Télécharger vidéo compressée';document.getElementById('vOut').innerText='Fini ! Taille: '+(b.size/1024/1024).toFixed(2)+' MB'};v.currentTime=0;v.play();rec.start();let draw=()=>{if(!v.paused&&!v.ended){c.getContext('2d').drawImage(v,0,0,c.width,c.height);requestAnimationFrame(draw)}else{rec.stop();v.pause()}};draw()}
-async function mp4ToMp3(){if(!vFile) return alert('Choisis une vidéo d’abord');document.getElementById('mp3Out').innerText='Conversion...';let ctx=new AudioContext();let buf=await vFile.arrayBuffer();try{let audio=await ctx.decodeAudioData(buf);let off=ctx.createOfflineAudioContext(2,audio.length,44100);let src=off.createBufferSource();src.buffer=audio;src.connect(off.destination);src.start();let rendered=await off.startRendering();let wav=audioToWav(rendered);let url=URL.createObjectURL(new Blob([wav]));let a=document.getElementById('mp3Link');a.href=url;a.innerText='⬇ Télécharger Audio MP3/WAV';document.getElementById('mp3Out').innerText='Audio extrait !'}catch(e){document.getElementById('mp3Out').innerText='Essaie une autre vidéo.'}}
-function audioToWav(buffer){let len=buffer.length*2+44;let view=new DataView(new ArrayBuffer(len));let write=(o,s)=>{for(let i=0;i<s.length;i++) view.setUint8(o+i,s.charCodeAt(i))};write(0,'RIFF');view.setUint32(4,len-8,true);write(8,'WAVE');write(12,'fmt ');view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,2,true);view.setUint32(24,44100,true);view.setUint32(28,88200,true);view.setUint16(32,4,true);view.setUint16(34,16,true);write(36,'data');view.setUint32(40,len-44,true);let off=44;for(let i=0;i<buffer.length;i++){for(let ch=0;ch<2;ch++){let s=Math.max(-1,Math.min(1,buffer.getChannelData(ch)[i]));view.setInt16(off,s<0?s*0x8000:s*0x7FFF,true);off+=2}}return view.buffer}
-function cutVideo(){let s=parseFloat(document.getElementById('cutStart').value)||0;let e=parseFloat(document.getElementById('cutEnd').value)||5;let v=document.getElementById('vPrev');v.currentTime=s;v.play();document.getElementById('cutOut').innerText='Découpe de '+s+'s à '+e+'s...';let check=setInterval(()=>{if(v.currentTime>=e){v.pause();clearInterval(check);document.getElementById('cutOut').innerText='Fini ! Pour sauvegarder, utilise Compresser Vidéo avec ce passage.'}},200)}
-function genPhoto(){let t=document.getElementById('genText').value||'Free Tool Njoumba';let col=document.getElementById('genColor').value;let c=document.getElementById('genCanvas');let ctx=c.getContext('2d');let g=ctx.createLinearGradient(0,0,600,350);g.addColorStop(0,col);g.addColorStop(1,'#111827');ctx.fillStyle=g;ctx.fillRect(0,0,600,350);ctx.fillStyle='#fff';ctx.font='bold 32px Arial';ctx.textAlign='center';ctx.fillText(t.substring(0,28),300,170);ctx.font='16px Arial';ctx.fillText('Créé avec Free Tool Njoumba',300,210)}
-function dlCanvas(id,name){let a=document.createElement('a');a.download=name;a.href=document.getElementById(id).toDataURL('image/png');a.click()}
-let imgObj=null;document.getElementById('imgIn').addEventListener('change',e=>{let f=e.target.files[0];let r=new FileReader();r.onload=ev=>{imgObj=new Image();imgObj.onload=()=>{document.getElementById('imgPrev').src=ev.target.result};imgObj.src=ev.target.result};r.readAsDataURL(f)});
-function applyFilter(){document.getElementById('imgPrev').style.filter=document.getElementById('imgFilter').value}
-function processImg(type){if(!imgObj) return alert('Choisis une photo');let w=parseInt(document.getElementById('imgW').value)||800;let q=parseFloat(document.getElementById('imgQ').value)||0.7;let c=document.createElement('canvas');let ratio=imgObj.height/imgObj.width;c.width=w;c.height=w*ratio;let ctx=c.getContext('2d');ctx.filter=document.getElementById('imgFilter').value;ctx.drawImage(imgObj,0,0,c.width,c.height);let mime=type==='png'?'image/png':'image/jpeg';let url=c.toDataURL(mime,q);let a=document.getElementById('imgLink');a.href=url;a.download=type==='png'?'image.png':'image.jpg';a.innerText='⬇ Télécharger image '+type.toUpperCase();document.getElementById('imgOut').innerText='Fini ! Nouvelle taille : '+w+'px'}
-function calcDo(){try{document.getElementById('calcOut').innerText='Résultat : '+eval(document.getElementById('calc').value)}catch(e){document.getElementById('calcOut').innerText='Erreur, vérifie ton calcul'}}
-function countWords(){let t=document.getElementById('words').value.trim();let w=t?t.split(/\s+/).length:0;document.getElementById('wordsOut').innerText=w+' mots, '+t.length+' caractères, '+(t.split('.').length-1)+' phrases'}
-let quotes=["Le succès c'est de ne jamais abandonner. - Njoumba","Apprendre chaque jour, c'est grandir chaque jour.","Le travail bat le talent quand le talent ne travaille pas.","À Yaoundé, tout est possible avec la foi et le travail.","N'attends pas le moment parfait, crée-le."];function newQuote(){document.getElementById('quoteOut').innerText=quotes[Math.floor(Math.random()*quotes.length)]}
-async function doTranslate(){let t=document.getElementById('trIn').value;if(!t) return alert('Écris quelque chose');document.getElementById('trOut').innerText='Traduction...';let f=document.getElementById('trFrom').value;let to=document.getElementById('trTo').value;try{let r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(t)+'&langpair='+f+'|'+to);let j=await r.json();document.getElementById('trOut').innerText=j.responseData.translatedText}catch(e){document.getElementById('trOut').innerText='Erreur internet, réessaie'}}
-function typeTest(){let ref=document.getElementById('typeText').innerText;let typed=document.getElementById('typeIn').value;let correct=0;for(let i=0;i<typed.length;i++) if(typed[i]===ref[i]) correct++;let acc=typed.length?Math.round(correct/typed.length*100):0;document.getElementById('typeOut').innerText='Tu as écrit '+typed.length+' caractères, précision '+acc+'%. Bravo !'}
-function countChar(){let t=document.getElementById('charIn').value;document.getElementById('charOut').innerText=t.length+' caractères, '+t.replace(/\s/g,'').length+' sans espaces, '+t.split(/\s+/).filter(x=>x).length+' mots'}
+// 1. VRAIES PHOTOS - Pollinations AI GRATUIT
+function genPhoto(){
+let t=document.getElementById('genText').value.trim()||'Lion';
+document.getElementById('genStatus').innerText='Génération de "'+t+'" ... Patiente 5 secondes, la vraie photo arrive...';
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(t+', realistic photo, high quality, beautiful')+'?width=800&height=500&seed='+Math.floor(Math.random()*9999)+'&nologo=true';
+let img=document.getElementById('genImg');
+img.style.display='block';
+img.src=url;
+document.getElementById('genLink').href=url;
+img.onload=function(){document.getElementById('genStatus').innerText='Voilà ta vraie photo de "'+t+'" ! 👇 Clique sur Télécharger.'};
+}
+
+// 2. PHOTO -> PDF
+function photoToPdf(){
+let f=document.getElementById('imgToPdf').files[0];
+if(!f){alert('Choisis une photo d’abord');return;}
+let r=new FileReader();
+r.onload=function(e){
+let {jsPDF}=window.jspdf;
+let doc=new jsPDF();
+doc.addImage(e.target.result,'JPEG',10,10,190,130);
+doc.save('njoumba-photo.pdf');
+document.getElementById('pdfStatus').innerText='PDF téléchargé ! ✅';
+};
+r.readAsDataURL(f);
+}
+
+// 3. COMPRESSER
+function compressImg(){
+let f=document.getElementById('compressInput').files[0];
+if(!f){alert('Choisis une photo');return;}
+let q=parseFloat(document.getElementById('quality').value);
+let img=new Image();
+img.onload=function(){
+let c=document.createElement('canvas');
+let scale=800/img.width;
+c.width=800;c.height=img.height*scale;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+let url=c.toDataURL('image/jpeg',q);
+document.getElementById('compressPreview').src=url;
+document.getElementById('compressPreview').style.display='block';
+document.getElementById('compressLink').href=url;
+document.getElementById('compressBtn').style.display='block';
+};
+img.src=URL.createObjectURL(f);
+}
+
+// 4. REDIMENSIONNER
+function resizeImg(){
+let f=document.getElementById('resizeInput').files[0];
+if(!f){alert('Choisis une photo');return;}
+let size=parseInt(document.getElementById('resizeSize').value);
+let img=new Image();
+img.onload=function(){
+let c=document.createElement('canvas');
+let h=img.height*size/img.width;
+c.width=size;c.height=h;
+c.getContext('2d').drawImage(img,0,0,size,h);
+let url=c.toDataURL('image/jpeg',0.9);
+document.getElementById('resizePreview').src=url;
+document.getElementById('resizePreview').style.display='block';
+document.getElementById('resizeLink').href=url;
+document.getElementById('resizeBtn').style.display='block';
+};
+img.src=URL.createObjectURL(f);
+}
+
+// 5. FILTRES
+function applyFilter(){
+let f=document.getElementById('filterInput').files[0];
+if(!f){alert('Choisis une photo');return;}
+let filt=document.getElementById('filterType').value;
+let img=new Image();
+img.onload=function(){
+let c=document.createElement('canvas');
+c.width=img.width;c.height=img.height;
+let ctx=c.getContext('2d');
+ctx.filter=filt;
+ctx.drawImage(img,0,0);
+let url=c.toDataURL('image/jpeg',0.9);
+document.getElementById('filterPreview').src=url;
+document.getElementById('filterPreview').style.display='block';
+document.getElementById('filterLink').href=url;
+document.getElementById('filterBtn').style.display='block';
+};
+img.src=URL.createObjectURL(f);
+}
 </script>
 </body>
 </html>
