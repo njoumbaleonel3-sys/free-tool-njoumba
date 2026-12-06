@@ -51,7 +51,13 @@
 </div>
 <div id="photos" class="card hidden">
 <h2>🖼️ Outils Photos</h2>
-<h3>1. Générer des Photos</h3>
+<h3>1. Générer des VRAIES Photos</h3>
+<input id="genText" placeholder="Ex: Lion, Coucher de soleil, Ville">
+<button class="btn" onclick="genPhoto()">Générer VRAIE Photo</button>
+<p id="genStatus"></p>
+<img id="genImg" style="width:100%;margin-top:10px">
+<br><br>
+<a id="genLink" download="photo-generee.jpg"><button class="btn btn2">⬇ Télécharger la Photo</button></a>
 <input id="genText" placeholder="Ex: Coucher de soleil, Lion, Ville"><select id="genColor"><option value="#f59e0b">Orange</option><option value="#2563eb">Bleu</option><option value="#16a34a">Vert</option><option value="#ec4899">Rose</option></select>
 <button class="btn" onclick="genPhoto()">Générer Photo</button><canvas id="genCanvas" width="600" height="350"></canvas><br><button class="btn btn2" onclick="dlCanvas('genCanvas','photo-generee.png')">Télécharger</button>
 <hr>
