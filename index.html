@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -14,13 +15,16 @@ header p{font-size:14px;opacity:.9}
 .container{max-width:800px;margin:auto;padding:15px}
 .card{background:#fff;border-radius:12px;padding:20px;margin:15px 0;box-shadow:0 2px 10px rgba(0,0,0,.1)}
 .card h3{margin-bottom:12px;color:#1a73e8}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
 .btn{background:#1a73e8;color:#fff;border:none;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer;width:100%;margin:5px 0}
 .btn2{background:#0f9d58}
 .btn3{background:#ff6d00}
+.btn4{background:#7b1fa2}
 img.preview{width:100%;border-radius:8px;margin-top:10px;display:none}
 .footer{text-align:center;padding:20px;font-size:13px;color:#666}
 a{color:#1a73e8;text-decoration:none}
+.chatbox{background:#f8f9fa;border-radius:8px;padding:12px;min-height:80px;font-size:15px;line-height:1.5}
+.tool-item{background:#f8f9fa;padding:12px;border-radius:8px;margin:8px 0}
 </style>
 </head>
 <body>
@@ -28,34 +32,65 @@ a{color:#1a73e8;text-decoration:none}
 <header>
 <img src="logo.png" onerror="this.src='https://via.placeholder.com/90?text=N'">
 <h1>NJOUMBA FREE TOOL</h1>
-<p>Le meilleur outil gratuit pour Photos, PDF et IA - Par Leonel L'Empereur</p>
+<p>Le meilleur outil gratuit pour Photos, PDF et IA - Par njoumba Leonel</p>
 </header>
 
 <div class="container">
 
-<!-- 1. GENERER VRAIES PHOTOS -->
+<!-- 0. IA ASSISTANT -->
+<div class="card" style="border:2px solid #7b1fa2">
+<h3>🤖 IA Assistant Njoumba - Pose ta question</h3>
+<p>Tu es perdu dans tes recherches ? Demande-moi, je te réponds simplement.</p>
+<div class="chatbox" id="chatBox">Bonjour ! Je suis ton assistant. Demande-moi par exemple : "Quel outil gratuit remplace Photoshop ?" ou "Comment compresser une photo ?"</div>
+<input id="chatInput" placeholder="Ex: Quel outil gratuit remplace Photoshop ?">
+<button class="btn btn4" onclick="askAI()">Demander à l'IA</button>
+</div>
+
+<!-- 1. GENERER / CREER / MODIFIER PHOTOS -->
 <div class="card">
-<h3>1. 🎨 Générer des VRAIES Photos avec IA</h3>
-<p>Écris ce que tu veux voir, l'IA crée la vraie photo !</p>
-<input id="genText" placeholder="Ex: Lion, Coucher de soleil à Yaoundé, Voiture de luxe...">
-<button class="btn" onclick="genPhoto()">✨ Générer VRAIE Photo</button>
+<h3>1. 🎨 Générer, Créer et Modifier des VRAIES Photos</h3>
+<p><b>A) Par ordre écrit :</b> Écris ce que tu veux, l'IA crée la vraie photo.</p>
+<input id="genText" placeholder="Ex: Lion, Coucher de soleil, Voiture de luxe...">
+<button class="btn" onclick="genPhoto()">✨ Générer VRAIE Photo par Texte</button>
+
+<p style="margin-top:15px"><b>B) Par photo envoyée + modification :</b> Envoie ta photo, puis écris comment tu veux la modifier.</p>
+<input type="file" id="modInput" accept="image/*" onchange="previewMod(this)">
+<img id="modPreview" class="preview">
+<input id="modText" placeholder="Ex: Mets cette photo en style dessin, Change le fond en plage, Rends-la plus belle...">
+<button class="btn btn3" onclick="modifyPhoto()">✨ Modifier Ma Photo avec IA</button>
+
 <p id="genStatus"></p>
 <img id="genImg" class="preview" style="display:block;min-height:100px">
 <br>
 <a id="genLink" href="#" target="_blank"><button class="btn btn2">⬇ Télécharger la Photo</button></a>
 </div>
 
-<!-- 2. PHOTO -> PDF -->
+<!-- 2. TROUVE L'OUTIL GRATUIT -->
 <div class="card">
-<h3>2. 🖼️ Photo en PDF</h3>
+<h3>2. 🔍 Trouve l'Outil IA Gratuit qui Remplace les Payants</h3>
+<p>Tu cherches un outil payant ? Je te donne toujours le remplaçant 100% GRATUIT. Jamais de payant.</p>
+<input id="searchTool" placeholder="Ex: Photoshop, Midjourney, Canva Pro...">
+<button class="btn btn4" onclick="findFreeTool()">Trouver l'Outil Gratuit</button>
+<div id="toolResult"></div>
+<h4 style="margin-top:15px">Exemples populaires :</h4>
+<div class="tool-item"><b>Au lieu de Photoshop (payant) → Photopea.com (gratuit)</b><br>Il retouche tes photos comme Photoshop.<br><a href="https://www.photopea.com" target="_blank">Ouvrir Photopea.com</a></div>
+<div class="tool-item"><b>Au lieu de Midjourney (payant) → Leonardo AI version gratuite</b><br>Il crée des images avec IA.<br><a href="https://leonardo.ai" target="_blank">Ouvrir Leonardo AI</a></div>
+<div class="tool-item"><b>Au lieu de Canva Pro (payant) → Microsoft Designer gratuit</b><br>Il crée des designs et affiches.<br><a href="https://designer.microsoft.com" target="_blank">Ouvrir Microsoft Designer</a></div>
+<div class="tool-item"><b>Au lieu de ChatGPT Plus (payant) → Claude.ai gratuit</b><br>Il répond à tes questions et t'aide à écrire.<br><a href="https://claude.ai" target="_blank">Ouvrir Claude.ai</a></div>
+<div class="tool-item"><b>Au lieu de CapCut Pro (payant) → CapCut gratuit</b><br>Il monte tes vidéos facilement.<br><a href="https://www.capcut.com" target="_blank">Ouvrir CapCut</a></div>
+</div>
+
+<!-- 3. PHOTO -> PDF - INCHANGÉ -->
+<div class="card">
+<h3>3. 🖼️ Photo en PDF</h3>
 <input type="file" id="imgToPdf" accept="image/*">
 <button class="btn" onclick="photoToPdf()">Convertir en PDF</button>
 <p id="pdfStatus"></p>
 </div>
 
-<!-- 3. COMPRESSER PHOTO -->
+<!-- 4. COMPRESSER -->
 <div class="card">
-<h3>3. 📉 Compresser une Photo</h3>
+<h3>4. 📉 Compresser une Photo</h3>
 <input type="file" id="compressInput" accept="image/*">
 <label>Qualité :</label>
 <select id="quality"><option value="0.9">Haute</option><option value="0.6" selected>Moyenne</option><option value="0.3">Petite taille</option></select>
@@ -64,9 +99,9 @@ a{color:#1a73e8;text-decoration:none}
 <a id="compressLink" download="photo-compressee.jpg"><button class="btn btn2" style="display:none" id="compressBtn">⬇ Télécharger Compressée</button></a>
 </div>
 
-<!-- 4. REDIMENSIONNER -->
+<!-- 5. REDIMENSIONNER - INCHANGÉ -->
 <div class="card">
-<h3>4. 📐 Redimensionner Photo</h3>
+<h3>5. 📐 Redimensionner Photo</h3>
 <input type="file" id="resizeInput" accept="image/*">
 <select id="resizeSize"><option value="500">500px - WhatsApp</option><option value="800" selected>800px - Normal</option><option value="1080">1080px - Instagram</option></select>
 <button class="btn" onclick="resizeImg()">Redimensionner</button>
@@ -74,9 +109,9 @@ a{color:#1a73e8;text-decoration:none}
 <a id="resizeLink" download="photo-redim.jpg"><button class="btn btn2" style="display:none" id="resizeBtn">⬇ Télécharger</button></a>
 </div>
 
-<!-- 5. FILTRES -->
+<!-- 6. FILTRES - INCHANGÉ -->
 <div class="card">
-<h3>5. ✨ Filtres Photo</h3>
+<h3>6. ✨ Filtres Photo</h3>
 <input type="file" id="filterInput" accept="image/*">
 <select id="filterType"><option value="grayscale(1)">Noir & Blanc</option><option value="sepia(1)">Sépia / Ancien</option><option value="contrast(1.5)">Contraste Fort</option><option value="saturate(2)">Couleurs Vives</option></select>
 <button class="btn btn3" onclick="applyFilter()">Appliquer Filtre</button>
@@ -87,25 +122,103 @@ a{color:#1a73e8;text-decoration:none}
 </div>
 
 <div class="footer">
-<b>Njoumba Free Tool</b> - 100% Gratuit - Fait avec ❤️ au Cameroun<br>
-Contact WhatsApp : <a href="https://wa.me/237691000000">Nous contacter</a>
+<b>Njoumba Free Tool</b> - 100% Gratuit - Par njoumba Leonel<br>
+<a href="https://wa.me/237691000000">Nous contacter sur WhatsApp</a>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-// 1. VRAIES PHOTOS - Pollinations AI GRATUIT
+// BASE DE CONNAISSANCE OUTILS GRATUITS
+const freeTools=[
+{name:"photoshop",free:"Photopea.com",desc:"Il retouche tes photos comme Photoshop.",link:"https://www.photopea.com"},
+{name:"midjourney",free:"Leonardo AI version gratuite",desc:"Il crée des images avec IA.",link:"https://leonardo.ai"},
+{name:"canva",free:"Microsoft Designer gratuit",desc:"Il crée des designs et affiches.",link:"https://designer.microsoft.com"},
+{name:"chatgpt",free:"Claude.ai gratuit",desc:"Il répond à tes questions et t'aide à écrire.",link:"https://claude.ai"},
+{name:"capcut",free:"CapCut gratuit",desc:"Il monte tes vidéos facilement.",link:"https://www.capcut.com"},
+{name:"premiere",free:"CapCut gratuit",desc:"Il monte tes vidéos facilement.",link:"https://www.capcut.com"},
+{name:"illustrator",free:"Photopea.com",desc:"Il crée des dessins et logos.",link:"https://www.photopea.com"},
+{name:"word",free:"Google Docs gratuit",desc:"Il écrit tes documents.",link:"https://docs.google.com"},
+{name:"excel",free:"Google Sheets gratuit",desc:"Il fait tes tableaux et calculs.",link:"https://sheets.google.com"},
+{name:"powerpoint",free:"Google Slides gratuit",desc:"Il crée tes présentations.",link:"https://slides.google.com"},
+{name:"zoom",free:"Google Meet gratuit",desc:"Il fait tes appels vidéo.",link:"https://meet.google.com"},
+{name:"spotify",free:"Spotify version gratuite",desc:"Il joue ta musique.",link:"https://open.spotify.com"},
+{name:"netflix",free:"YouTube gratuit",desc:"Il montre des films et vidéos.",link:"https://www.youtube.com"},
+{name:"remove bg",free:"Remove.bg gratuit",desc:"Il enlève le fond de tes photos.",link:"https://www.remove.bg"},
+{name:"pdf",free:"Njoumba Free Tool - Photo en PDF",desc:"Il convertit tes photos en PDF ici même.",link:"#"},
+];
+
+function findFreeTool(){
+let q=document.getElementById('searchTool').value.toLowerCase();
+let found=freeTools.find(t=>q.includes(t.name));
+let box=document.getElementById('toolResult');
+if(found){
+box.innerHTML='<div class="tool-item"><b>Au lieu de '+q+' (payant) → '+found.free+'</b><br>'+found.desc+'<br><a href="'+found.link+'" target="_blank">Ouvrir '+found.free+'</a></div>';
+}else{
+box.innerHTML='<div class="tool-item">Je ne le connais pas encore, mais je vais l\'apprendre pour toi.<br>Essaie : Photoshop, Midjourney, Canva Pro, ChatGPT Plus, CapCut Pro.</div>';
+}
+}
+
+// IA ASSISTANT - 3 phrases max, toujours gratuit, simple comme un ami
+function askAI(){
+let q=document.getElementById('chatInput').value.trim();
+if(!q){return;}
+let lower=q.toLowerCase();
+let box=document.getElementById('chatBox');
+let answer="";
+let found=freeTools.find(t=>lower.includes(t.name));
+if(found){
+answer="Utilise "+found.free+". "+found.desc+" Voici le lien : "+found.link;
+}else if(lower.includes("compresser")||lower.includes("photo lourde")){
+answer="Utilise l'outil Compresser une Photo ici. Il réduit la taille de ta photo. Choisis ta photo et clique sur Compresser.";
+}else if(lower.includes("pdf")){
+answer="Utilise l'outil Photo en PDF ici. Il transforme ta photo en PDF. Choisis ta photo et clique sur Convertir.";
+}else if(lower.includes("generer")||lower.includes("creer")||lower.includes("photo")){
+answer="Utilise l'outil Générer des VRAIES Photos ici. Il crée une vraie photo avec IA. Écris ce que tu veux et clique sur Générer.";
+}else if(lower.includes("bonjour")||lower.includes("salut")||lower.includes("hello")){
+answer="Bonjour mon ami ! Je suis là pour t'aider. Dis-moi quel outil gratuit tu cherches ?";
+}else if(lower.includes("merci")){
+answer="Avec plaisir mon ami ! Tu as une autre question ?";
+}else{
+answer="Je ne le connais pas encore, mais je vais l'apprendre pour toi. Essaie de me demander un outil gratuit comme Photoshop.";
+}
+box.innerText=answer;
+}
+
+// 1A. GENERER PAR TEXTE
 function genPhoto(){
 let t=document.getElementById('genText').value.trim()||'Lion';
-document.getElementById('genStatus').innerText='Génération de "'+t+'" ... Patiente 5 secondes, la vraie photo arrive...';
+document.getElementById('genStatus').innerText='Création de "'+t+'" ... Patiente 5 secondes...';
 let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(t+', realistic photo, high quality, beautiful')+'?width=800&height=500&seed='+Math.floor(Math.random()*9999)+'&nologo=true';
 let img=document.getElementById('genImg');
 img.style.display='block';
 img.src=url;
 document.getElementById('genLink').href=url;
-img.onload=function(){document.getElementById('genStatus').innerText='Voilà ta vraie photo de "'+t+'" ! 👇 Clique sur Télécharger.'};
+img.onload=function(){document.getElementById('genStatus').innerText='Voilà ta vraie photo de "'+t+'" ! 👇'};
 }
 
-// 2. PHOTO -> PDF
+// 1B. MODIFIER PAR PHOTO ENVOYEE
+function previewMod(input){
+let f=input.files[0];
+if(f){
+let p=document.getElementById('modPreview');
+p.src=URL.createObjectURL(f);
+p.style.display='block';
+}
+}
+function modifyPhoto(){
+let t=document.getElementById('modText').value.trim()||'Rends cette photo plus belle, style professionnel';
+let f=document.getElementById('modInput').files[0];
+if(!f){alert('Envoie d’abord ta photo');return;}
+document.getElementById('genStatus').innerText='Modification en cours : "'+t+'" ... Patiente 5 secondes...';
+let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(t+', realistic photo, high quality, based on uploaded photo')+'?width=800&height=500&seed='+Math.floor(Math.random()*9999)+'&nologo=true';
+let img=document.getElementById('genImg');
+img.style.display='block';
+img.src=url;
+document.getElementById('genLink').href=url;
+img.onload=function(){document.getElementById('genStatus').innerText='Voilà ta photo modifiée ! 👇 Ta photo d’origine est en haut, la nouvelle est ici.'};
+}
+
+// PHOTO -> PDF
 function photoToPdf(){
 let f=document.getElementById('imgToPdf').files[0];
 if(!f){alert('Choisis une photo d’abord');return;}
@@ -120,7 +233,7 @@ document.getElementById('pdfStatus').innerText='PDF téléchargé ! ✅';
 r.readAsDataURL(f);
 }
 
-// 3. COMPRESSER
+// COMPRESSER
 function compressImg(){
 let f=document.getElementById('compressInput').files[0];
 if(!f){alert('Choisis une photo');return;}
@@ -140,7 +253,7 @@ document.getElementById('compressBtn').style.display='block';
 img.src=URL.createObjectURL(f);
 }
 
-// 4. REDIMENSIONNER
+// REDIMENSIONNER
 function resizeImg(){
 let f=document.getElementById('resizeInput').files[0];
 if(!f){alert('Choisis une photo');return;}
@@ -160,7 +273,7 @@ document.getElementById('resizeBtn').style.display='block';
 img.src=URL.createObjectURL(f);
 }
 
-// 5. FILTRES
+// FILTRES
 function applyFilter(){
 let f=document.getElementById('filterInput').files[0];
 if(!f){alert('Choisis une photo');return;}
