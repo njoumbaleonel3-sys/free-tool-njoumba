@@ -162,6 +162,20 @@ a{color:#0f9d58;text-decoration:none;font-weight:600}
 <div id="suggestWindow"><div id="suggestHeader"><b>💡 Suggestion & Amélioration</b><button onclick="toggleSuggest()">X</button></div><div id="suggestBody"><p style="font-size:14px;color:#333;line-height:1.5">Ton idée peut améliorer le site pour tout le monde !<br>Elle part direct sur le WhatsApp du patron.</p><select id="suggestType"><option value="Nouvel outil">✨ Je propose un NOUVEL OUTIL</option><option value="Amélioration">🚀 J'ai une idée pour AMÉLIORER le site</option><option value="Problème">🐛 Je signale un PROBLÈME / BUG</option><option value="Félicitation">❤️ Je veux juste dire BRAVO</option></select><input id="suggestName" placeholder="Ton nom (Ex: Kevin)"><textarea id="suggestText" rows="3" placeholder="Ex: Ajoutez un outil pour faire des affiches d'anniversaire..."></textarea><button class="btn btn2" onclick="sendSuggestion()">📩 Envoyer ma suggestion</button><button class="btn btn-black" onclick="toggleSuggest()">Fermer</button><div id="suggestResult" style="font-size:13px;color:#0f9d58;margin-top:8px;font-weight:700"></div><div style="font-size:12px;color:#777;margin-top:8px;text-align:center">Tes suggestions restent aussi enregistrées ici 👇</div><div id="suggestList" style="font-size:13px;background:#fff;padding:10px;border-radius:10px;margin-top:6px;max-height:100px;overflow-y:auto"></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+// === BRANCHEMENT GEMINI ===
+async function callGemini(prompt) {
+  try {
+    const r = await fetch('/api/gemini', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: prompt })
+    });
+    const data = await r.json();
+    return data.text || "Desole, Gemini n'a pas repondu.";
+  } catch(e) {
+    return "Erreur de connexion a Gemini. Reessaie.";
+  }
+}
 const ADMIN_NAME="njoumba";const ADMIN_PASS="admin";let adminTab='all';
 const slides=[{emoji:"🎨",title:"1. Générateur de Photos IA",desc:"Écris un texte, l'IA crée une vraie photo."},{emoji:"🔍",title:"2. Outil IA Gratuit",desc:"Photoshop ? On te donne le même mais GRATUIT."},{emoji:"🖼️",title:"3. Photo en PDF",desc:"Transforme tes photos en PDF."},{emoji:"📉",title:"4. Compresser Photo",desc:"Ta photo trop lourde ? On la rend petite."},{emoji:"📐",title:"5. Redimensionner Photo",desc:"Bonne taille pour WhatsApp, Instagram."},{emoji:"✨",title:"6. Filtres Photo",desc:"Noir & Blanc, Sépia, Couleurs vives..."},{emoji:"📱",title:"7. Générateur QR Code",desc:"Crée ton QR Code en 2 sec."},{emoji:"✂️",title:"8. Enlever le Fond",desc:"Enlève le fond comme un pro."},{emoji:"🎵",title:"9. Télécharger Musique / Vidéo",desc:"Colle ton lien YouTube, TikTok."},{emoji:"🔤",title:"10. Traducteur",desc:"Traduis Français ↔ Anglais."},{emoji:"🧮",title:"11. Calculatrice",desc:"Calcule vite."},{emoji:"📝",title:"12. Générateur de CV",desc:"Crée ton CV en 1 minute."},{emoji:"✍️",title:"13. Écrivain IA",desc:"Lettre de stage, d'emploi... L'IA écrit."},{emoji:"📚",title:"14. Aide Devoirs",desc:"L'IA t'explique simplement."},{emoji:"💡",title:"15. Idées Business",desc:"3 idées pour gagner de l'argent."},{emoji:"🏷️",title:"16. Nom de Business",desc:"Un nom + un slogan qui attire."},{emoji:"💌",title:"17. Générateur de Messages",desc:"Anniversaire, amour, excuse..."},{emoji:"📄",title:"18. Résumer un Texte",desc:"Résume ton cours en 3 phrases."},{emoji:"🎨",title:"19. Illustrateur IA",desc:"Transforme ta photo en dessin Pixar, Anime, BD !"},{emoji:"💡",title:"20. Suggestions - NOUVEAU",desc:"Propose ton idée ! Bulle verte en bas à gauche, ça part sur WhatsApp du patron."}];
 let slideIndex=0;
