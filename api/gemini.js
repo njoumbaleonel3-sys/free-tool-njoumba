@@ -8,25 +8,32 @@ export default async function handler(req, res) {
     if (!apiKey) {
       return res.status(500).json({ text: 'Erreur: Cle API manquante sur Vercel.' });
     }
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'x-goog-api-key': apiKey
-      },
-      body: JSON.stringify({
-        contents: [{ parts: [{ text: prompt || 'Bonjour' }] }]
-      })
-    });
-    const data = await r.json();
-    if (data.error) {
-      return res.status(500).json({ text: 'Erreur Google: ' + data.error.message });
+
+    const models = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-2.0-flash-lite'];
+    let lastError = '';
+
+    for (const model of models) {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-goog-api-key': apiKey
+        },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt || 'Bonjour' }] }]
+        })
+      });
+      const data = await r.json();
+      if (data.error) {
+        lastError = data.error.message;
+        continue;
+      }
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) {
+        return res.status(200).json({ text });
+      }
     }
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!text) {
-      return res.status(500).json({ text: 'Gemini a repondu vide. Reessaie.' });
-    }
-    return res.status(200).json({ text });
+    return res.status(500).json({ text: 'Erreur Google: ' + lastError });
   } catch (e) {
     return res.status(500).json({ text: 'Erreur de connexion: ' + e.message });
   }
