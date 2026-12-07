@@ -84,7 +84,7 @@ a{color:#0f9d58;text-decoration:none;font-weight:600}
 #suggestBtn span{position:absolute;top:-4px;right:-4px;background:#ff3d00;color:#fff;font-size:11px;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
 #suggestWindow{position:fixed;bottom:95px;left:15px;width:330px;max-width:92vw;background:#fff;border-radius:20px;box-shadow:0 15px 40px rgba(0,0,0,.35);z-index:9999;display:none;overflow:hidden;border:2px solid #0f9d58}
 #suggestHeader{background:linear-gradient(135deg,#0f9d58,#00c853);color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
-#suggestHeader button{background:#fff;color:#0f9d58;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:700}
+#suggestHeader button{background:#fff;color:#0f9d58;border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-weight:700}-weight:700}
 #suggestBody{padding:14px;background:#f0fff4}
 #lockMsg{background:#ff3d00;color:#fff;padding:12px 16px;border-radius:12px;margin:14px 18px 0;text-align:center;font-weight:700;font-size:14px;display:none}
 #profileBar{position:fixed;top:12px;right:12px;z-index:10001;display:none;align-items:center;gap:8px}
@@ -104,11 +104,7 @@ a{color:#0f9d58;text-decoration:none;font-weight:600}
 .acc-row{display:flex;align-items:center;justify-content:space-between;background:#f9f9f9;border:1px solid #eee;border-radius:12px;padding:12px;margin:8px 0}
 .acc-row b{font-size:14px}
 .acc-row span{font-size:13px;color:#555}
-.pencil{background:#0f9d58;color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;flex-shrink:0}lid #0f9d58;border-radius:12px;padding:12px;margin:8px 0}
-.user-row{background:#f9f9f9;border:1px solid #eee;border-radius:12px;padding:10px;margin:8px 0}
-.user-row b{font-size:14px}
-.smallBtn{padding:7px 10px;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;margin:3px 2px 0 0}
-.tabBtn{padding:9px 10px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;flex:1}
+.pencil{background:#0f9d58;color:#fff;border:none;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:15px;flex-shrink:0}
 #bgResult{background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 50% / 20px 20px}
 #toolFrame{width:100%;height:65vh;border:none;background:#fff}
 </style>
@@ -234,7 +230,23 @@ const freeTools=[{name:"photoshop",free:"Photopea.com",desc:"Il retouche tes pho
 function toggleChat(){let w=document.getElementById('chatWindow');w.style.display=(w.style.display==='block')?'none':'block';}
 function findFreeTool(){let q=document.getElementById('searchTool').value.toLowerCase();let found=freeTools.find(t=>q.includes(t.name));let box=document.getElementById('toolResult');if(found){box.innerHTML='<div class="tool-item"><b>Au lieu de '+q+' → '+found.free+'</b><br>'+found.desc+'<br><button class="btn btn4" onclick="openToolFrame(\''+found.link+'\',\''+found.free+'\')">Ouvrir '+found.free+' DANS Njoumba →</button></div>';}else{box.innerHTML='<div class="tool-item">Essaie : Photoshop, Midjourney, Canva, ChatGPT, CapCut.</div>';}}
 function askAI(){let inp=document.getElementById('chatInput');let q=inp.value.trim();if(!q){return;}let box=document.getElementById('chatBox');box.innerHTML+='<div class="msg-user">'+q.replace(/</g,'&lt;')+'</div>';inp.value='';let thinking=document.createElement('div');thinking.className='msg-ai';thinking.innerText='⏳ Gemini reflechit...';box.appendChild(thinking);box.scrollTop=box.scrollHeight;let lower=q.toLowerCase();let found=freeTools.find(function(x){return lower.includes(x.name);});let prompt='Tu es l\'assistant IA de Njoumba Free Tool, un site gratuit au Cameroun. Reponds en francais simple, court, utile, avec un ton ami et camerounais. Question de l\'utilisateur: '+q;if(found){prompt+=' Astuce a inclure: au lieu de '+found.name+', propose '+found.free+' ('+found.desc+').';}callGemini(prompt).then(function(answer){thinking.innerText=answer;box.scrollTop=box.scrollHeight;}).catch(function(){thinking.innerText='Erreur de connexion, reessaie.';});}
-function genPhoto(){let t=document.getElementById('genText').value.trim()||'Lion';document.getElementById('genStatus').innerText='Création de "'+t+'" ...';let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(t+', realistic photo, high quality, beautiful')+'?width=800&height=500&seed='+Math.floor(Math.random()*9999)+'&nologo=true';let img=document.getElementById('genImg');img.style.display='block';img.src=url;document.getElementById('genLink').href=url;img.onload=function(){document.getElementById('genStatus').innerText='Voilà ta vraie photo ! 👇'};}
+async function genPhoto(){
+  let t=document.getElementById('genText').value.trim()||'Lion';
+  let status=document.getElementById('genStatus');
+  let img=document.getElementById('genImg');
+  status.innerText='Creation de "'+t+'" avec Gemini... patiente...';
+  img.style.display='block';
+  try{
+    let r=await fetch('/api/image',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:t+', realistic photo, high quality, beautiful'})});
+    let j=await r.json();
+    if(j.image){img.src=j.image;document.getElementById('genLink').href=j.image;img.onload=function(){status.innerText='Voila ta vraie photo Gemini !'};return;}
+    throw new Error(j.error||'Gemini indisponible');
+  }catch(e){
+    status.innerText='Gemini plein, on essaie avec l\'autre generateur...';
+    let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(t+', realistic photo, high quality, beautiful')+'?width=800&height=500&seed='+Math.floor(Math.random()*9999)+'&nologo=true';
+    img.src=url;document.getElementById('genLink').href=url;img.onload=function(){status.innerText='Voila ta vraie photo !'};
+  }
+}
 function previewMod(input){let f=input.files[0];if(f){let p=document.getElementById('modPreview');p.src=URL.createObjectURL(f);p.style.display='block';}}
 function modifyPhoto(){let t=document.getElementById('modText').value.trim()||'Rends cette photo plus belle';let f=document.getElementById('modInput').files[0];if(!f){alert('Envoie d’abord ta photo');return;}let url='https://image.pollinations.ai/prompt/'+encodeURIComponent(t+', realistic photo, high quality')+'?width=800&height=500&seed='+Math.floor(Math.random()*9999)+'&nologo=true';let img=document.getElementById('genImg');img.style.display='block';img.src=url;document.getElementById('genLink').href=url;}
 function photoToPdf(){let f=document.getElementById('imgToPdf').files[0];if(!f){alert('Choisis une photo');return;}let r=new FileReader();r.onload=function(e){let {jsPDF}=window.jspdf;let doc=new jsPDF();doc.addImage(e.target.result,'JPEG',10,10,190,130);doc.save('njoumba-photo.pdf');document.getElementById('pdfStatus').innerText='PDF téléchargé ! ✅';};r.readAsDataURL(f);}
